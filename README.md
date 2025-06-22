@@ -1,2 +1,27 @@
 # authentication-service
 
+This repository containes the JWT-Authentication service.
+Which accepts users login information and generates JWT with the authorities.
+
+## How To
+
+Before the service starts you need to start a docker postgres image.
+
+Firs you need to pull a postgres image from dockerhub:
+https://hub.docker.com/_/postgres/
+
+```
+docker pull postgres
+```
+
+The next step is to create and run the container
+
+```
+sudo docker run -d \
+  --name authentication-postgres \
+  -e POSTGRES_PASSWORD=<MYPWD> \
+  -e PGDATA=/var/lib/postgresql/data/pgdata \
+  -v /custom/mount:/var/lib/postgresql/data \
+  -p 5433:5432 \
+  postgres
+```
