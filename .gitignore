@@ -24,3 +24,6 @@
 hs_err_pid*
 replay_pid*
 
+# Generated sources and files with passwords
+.env
+
