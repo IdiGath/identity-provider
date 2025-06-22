@@ -1,7 +1,7 @@
 CREATE DATABASE authentication; 
 CREATE SCHEMA authentication.public;
-CREATE USER javaauthentication with password <MYPWD> -- Change the password  
-GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO javaauthentication;
+CREATE USER javaauthenticator with password <MYPWD> -- Change the password  
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO javaauthenticator;
 
 CREATE TABLE IF NOT EXISTS blog_users (
 	id SERIAL PRIMARY KEY,
