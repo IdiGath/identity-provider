@@ -14,14 +14,17 @@ https://hub.docker.com/_/postgres/
 docker pull postgres
 ```
 
-The next step is to create and run the container
+The next step is to create and run the container.
+Please change your password below and in the init.sql skript
 
 ```
 sudo docker run -d \
   --name authentication-postgres \
   -e POSTGRES_PASSWORD=<MYPWD> \
+  -e POSTGRES_USER=postgres \
   -e PGDATA=/var/lib/postgresql/data/pgdata \
   -v /custom/mount:/var/lib/postgresql/data \
+  -v $(pwd)/db:/docker-entrypoint-initdb.d \
   -p 5433:5432 \
   postgres
 ```
