@@ -26,4 +26,5 @@ replay_pid*
 
 # Generated sources and files with passwords
 .env
+db/init.sql
 
