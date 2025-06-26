@@ -33,6 +33,7 @@ spring:
                 - "http://127.0.0.1:8080/"
                 # Flexible names for scopes
               scopes:
+                - "openid"
                 - "profile"
                 - "email"
             require-authorization-consent: true
