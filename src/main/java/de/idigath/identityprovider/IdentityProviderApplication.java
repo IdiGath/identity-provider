@@ -1,13 +1,13 @@
-package de.idigath.jwt_authenticator;
+package de.idigath.identityprovider;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class JwtAuthenticatorApplication {
+public class IdentityProviderApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(JwtAuthenticatorApplication.class, args);
+		SpringApplication.run(IdentityProviderApplication.class, args);
 	}
 
 }
