@@ -1,3 +1,38 @@
+server:
+  port: 9000
+
+logging:
+  level:
+    org.springframework.security: trace
+
 spring:
   application:
     name: jwt-authenticator
+  security:
+    # TODO Remove user after connecting to DB
+    user:
+      name: user
+      password: password
+    oauth2:
+      authorizationserver:
+        client:
+          # TODO Remove afte Client-Configuration in the DB
+          blog-gateway:
+            registration:
+              client-id: "oidc-client"
+              client-secret: "{noop}secret"
+              client-authentication-methods:
+                - "client_secret_basic"
+                # Fixed names for types
+              authorization-grant-types:
+                - "authorization_code"
+                - "refresh_token"
+              redirect-uris:
+                - "http://127.0.0.1:8080/login/oauth2/code/oidc-client"
+              post-logout-redirect-uris:
+                - "http://127.0.0.1:8080/"
+                # Flexible names for scopes
+              scopes:
+                - "profile"
+                - "email"
+            require-authorization-consent: true
