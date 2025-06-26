@@ -10,9 +10,9 @@
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>de.idigath</groupId>
-	<artifactId>jwt-authenticator</artifactId>
+	<artifactId>identity-provider</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>jwt-authenticator</name>
+	<name>identity-provider</name>
 	<description>Authentication service with JWT</description>
 	<url />
 	<licenses>

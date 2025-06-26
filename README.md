@@ -1,6 +1,6 @@
 # authentication-service
 
-This repository containes the JWT-Authentication service.
+This repository containes the identity provider service.
 Which accepts users login information and generates JWT with the authorities. It is a part from the OAuth 2.0 framework and takes a funktionality of "Google Login" in the [Spring documentation](https://spring.io/projects/spring-authorization-server#overview)
 
 ## How To
