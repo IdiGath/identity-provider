@@ -1,18 +1,16 @@
 CREATE DATABASE authentication; 
-CREATE SCHEMA authentication.public;CREATE DATABASE authentication; 
 CREATE SCHEMA authentication.public;
-
 DO
 $do$
 BEGIN
    IF NOT EXISTS (
-      SELECT FROM pg_catalog.pg_roles WHERE rolname = 'javaauthenticator'
+      SELECT FROM pg_catalog.pg_roles WHERE rolname = 'identityprovider'
    ) THEN
-      CREATE ROLE javaauthenticator LOGIN PASSWORD '${JAVA_USER_PASSWORD}'; -- Password from env-file  
+      CREATE ROLE identityprovider LOGIN PASSWORD '{{PASSWORD}}';
    END IF;
 END
 $do$;
-GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO javaauthenticator;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO identityprovider;
 
 CREATE TABLE IF NOT EXISTS blog_users (
 	id SERIAL PRIMARY KEY,
@@ -22,47 +20,3 @@ CREATE TABLE IF NOT EXISTS blog_users (
 	last_pwd_update TIMESTAMP
 							);
 COMMIT; 
-CREATE DATABASE authentication; 
-CREATE SCHEMA authentication.public;
-
-DO
-$do$
-BEGIN
-   IF NOT EXISTS (
-      SELECT FROM pg_catalog.pg_roles WHERE rolname = 'javaauthenticator'
-   ) THEN
-      CREATE ROLE javaauthenticator LOGIN PASSWORD <MYPWD>; -- Change the password  
-   END IF;
-END
-$do$;
-GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO javaauthenticator;
-
-CREATE TABLE IF NOT EXISTS blog_users (
-	id SERIAL PRIMARY KEY,
-	username VARCHAR(50) NOT NULL UNIQUE, 
-	email VARCHAR(100) NOT NULL UNIQUE, 
-	password_hash TEXT NOT NULL, 
-	last_pwd_update TIMESTAMP
-							);
-COMMIT; 
-DO
-$do$
-BEGIN
-   IF NOT EXISTS (
-      SELECT FROM pg_catalog.pg_roles WHERE rolname = 'javaauthenticator'
-   ) THEN
-      CREATE ROLE javaauthenticator LOGIN PASSWORD '{{PASSWORD}}'; 
-   END IF;
-END
-$do$;
-
-GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO javaauthenticator;
-
-CREATE TABLE IF NOT EXISTS blog_users (
-	id SERIAL PRIMARY KEY,
-	username VARCHAR(50) NOT NULL UNIQUE, 
-	email VARCHAR(100) NOT NULL UNIQUE, 
-	password_hash TEXT NOT NULL, 
-	last_pwd_update TIMESTAMP
-);
-COMMIT;
