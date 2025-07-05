@@ -1,17 +1,5 @@
 server:
   port: 9000
-  datasource:
-    url: jdbc:postgresql://localhost:5433/postgres
-    username: identityprovider
-    password: ${JAVA_USER_PASSWORD}
-    driver-class-name: org.postgresql.driver
-  jpa:
-    hibernate:
-      ddl-auto: validate
-    show-sql: true
-    properties:
-      hibernate:
-        format_sql: true
 
 logging:
   level:
@@ -20,3 +8,15 @@ logging:
 spring:
   application:
     name: identity-provider
+  datasource:
+    url: jdbc:postgresql://localhost:5433/postgres
+    username: identityprovider
+    password: javapwd
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
