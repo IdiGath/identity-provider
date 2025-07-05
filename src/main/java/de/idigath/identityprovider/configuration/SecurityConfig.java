@@ -60,7 +60,7 @@ public class SecurityConfig {
             .clientSecret("{noop}secret")
             .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
             .authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
-            .scope("Grants")
+            .scope("grants")
             .clientSettings(ClientSettings.builder().requireAuthorizationConsent(true).build())
             .build();
 
