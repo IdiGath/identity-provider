@@ -8,32 +8,15 @@ logging:
 spring:
   application:
     name: identity-provider
-  security:
-    # TODO Remove user after connecting to DB
-    user:
-      name: user
-      password: password
-    oauth2:
-      authorizationserver:
-        client:
-          # TODO Remove afte Client-Configuration in the DB
-          blog-gateway:
-            registration:
-              client-id: "oidc-client"
-              client-secret: "{noop}secret"
-              client-authentication-methods:
-                - "client_secret_basic"
-                # Fixed names for types
-              authorization-grant-types:
-                - "authorization_code"
-                - "refresh_token"
-              redirect-uris:
-                - "http://127.0.0.1:8080/login/oauth2/code/oidc-client"
-              post-logout-redirect-uris:
-                - "http://127.0.0.1:8080/"
-                # Flexible names for scopes
-              scopes:
-                - "openid"
-                - "profile"
-                - "email"
-            require-authorization-consent: true
+  datasource:
+    url: jdbc:postgresql://localhost:5433/postgres
+    username: identityprovider
+    password: ${JAVA_USER_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
