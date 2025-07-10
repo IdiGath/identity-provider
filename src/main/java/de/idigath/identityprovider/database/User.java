@@ -2,21 +2,34 @@ package de.idigath.identityprovider.database;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 import org.springframework.data.annotation.Id;
 
-/** Entity-Klasse der User-Tabelle, welche vor allem der Authentifizierung des Benutzers dient. */
+/**
+ * Represents a user entity, primarily used for authentication and authorization.
+ *
+ * <p>This entity maps to the {@code users} table and holds a many-to-many relationship with {@link
+ * Scope} entities, which is managed via the {@code user_scopes} join table.
+ */
 @Entity
 @Data
 @NoArgsConstructor
-@Table(name = "users")
+@Table(name = "users", schema = "public")
 public class User {
 
   // id SERIAL PRIMARY KEY
@@ -26,22 +39,34 @@ public class User {
 
   // username VARCHAR(50) NOT NULL UNIQUE
   @NotBlank
-  @Column(nullable = false, unique = true)
+  @Column(length = 50, nullable = false, unique = true)
   @Size(min = 3, max = 50)
   private String username;
 
   // email VARCHAR(100) NOT NULL UNIQUE
   @NotBlank
-  @Column(nullable = false, unique = true)
+  @Column(length = 100, nullable = false, unique = true)
   @Size(min = 3, max = 1000)
   private String email;
 
   // password_hash TEXT NOT NULL
   @NotBlank
-  @Column(nullable = false, name = "password_hash")
+  @Column(nullable = false, name = "password_hash", columnDefinition = "TEXT")
   private String password;
 
   // last_pwd_update TIMESTAMP
   @Column(name = "last_pwd_update")
   private LocalDateTime lastPwdUpdate;
+
+  // FetchType.LAZY is used for performance, ensuring that associated scopes are only loaded from
+  // the database when explicitly accessed.
+  @ManyToMany(fetch = FetchType.LAZY)
+  @JoinTable(
+      name = "user_scopes",
+      schema = "public",
+      joinColumns = @JoinColumn(name = "user_id"),
+      inverseJoinColumns = @JoinColumn(name = "scope_id"))
+  @ToString.Exclude
+  @EqualsAndHashCode.Exclude
+  private Set<Scope> scopes = new HashSet<>();
 }
