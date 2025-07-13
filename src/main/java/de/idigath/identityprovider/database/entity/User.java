@@ -1,4 +1,4 @@
-package de.idigath.identityprovider.database;
+package de.idigath.identityprovider.database.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
