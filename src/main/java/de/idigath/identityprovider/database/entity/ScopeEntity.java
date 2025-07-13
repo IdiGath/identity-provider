@@ -20,14 +20,14 @@ import org.springframework.data.annotation.Id;
  * Represents a scope (permission) that can be assigned to a user.
  *
  * <p>This entity maps to the {@code scopes} table and participates in a many-to-many relationship
- * with the {@link User} entity. The relationship is owned by the {@code User} side, making this the
- * inverse (non-owning) side.
+ * with the {@link UserEntity} entity. The relationship is owned by the {@code User} side, making
+ * this the inverse (non-owning) side.
  */
 @Entity
 @Data
 @NoArgsConstructor
 @Table(name = "scopes", schema = "public")
-public class Scope {
+public class ScopeEntity {
 
   // id SERIAL PRIMARY KEY
   @Id
@@ -42,5 +42,5 @@ public class Scope {
   @ManyToMany(mappedBy = "scopes", fetch = FetchType.LAZY)
   @ToString.Exclude
   @EqualsAndHashCode.Exclude
-  private Set<User> users = new HashSet<>();
+  private Set<UserEntity> users = new HashSet<>();
 }

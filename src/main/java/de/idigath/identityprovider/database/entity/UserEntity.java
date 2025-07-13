@@ -24,13 +24,13 @@ import org.springframework.data.annotation.Id;
  * Represents a user entity, primarily used for authentication and authorization.
  *
  * <p>This entity maps to the {@code users} table and holds a many-to-many relationship with {@link
- * Scope} entities, which is managed via the {@code user_scopes} join table.
+ * ScopeEntity} entities, which is managed via the {@code user_scopes} join table.
  */
 @Entity
 @Data
 @NoArgsConstructor
 @Table(name = "users", schema = "public")
-public class User {
+public class UserEntity {
 
   // id SERIAL PRIMARY KEY
   @Id
@@ -68,5 +68,5 @@ public class User {
       inverseJoinColumns = @JoinColumn(name = "scope_id"))
   @ToString.Exclude
   @EqualsAndHashCode.Exclude
-  private Set<Scope> scopes = new HashSet<>();
+  private Set<ScopeEntity> scopes = new HashSet<>();
 }
