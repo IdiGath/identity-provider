@@ -5,10 +5,13 @@ import com.nimbusds.jose.jwk.RSAKey;
 import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
 import com.nimbusds.jose.jwk.source.JWKSource;
 import com.nimbusds.jose.proc.SecurityContext;
+import de.idigath.identityprovider.database.entity.UserEntity;
+import de.idigath.identityprovider.database.repository.UserRepository;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
 import java.security.interfaces.RSAPrivateKey;
 import java.security.interfaces.RSAPublicKey;
+import java.util.Optional;
 import java.util.UUID;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -53,7 +56,14 @@ public class SecurityConfig {
   }
 
   @Bean
-  public RegisteredClientRepository registeredClientRepository() {
+  public RegisteredClientRepository registeredClientRepository(UserRepository userRepository) {
+
+    Optional<UserEntity> result = userRepository.findById(1);
+
+    System.out.println("HELLLLLLLLLLLLLOOOOOOOOOOOOOOOOOOO");
+
+    System.out.println("IS PRESENTTT??? " + result.isPresent());
+
     RegisteredClient registeredClient =
         RegisteredClient.withId(UUID.randomUUID().toString())
             .clientId("gateway-client")
