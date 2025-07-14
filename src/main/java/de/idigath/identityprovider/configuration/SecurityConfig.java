@@ -62,7 +62,7 @@ public class SecurityConfig {
   @Bean
   public RegisteredClientRepository registeredClientRepository(UserRepository userRepository) {
 
-    Optional<UserEntity> result = userRepository.findById(1);
+    Optional<UserEntity> result = userRepository.findByUsername("gateway-client");
     logger.info("Anbei meine Daten:");
     logger.info(result.get().toString());
 
