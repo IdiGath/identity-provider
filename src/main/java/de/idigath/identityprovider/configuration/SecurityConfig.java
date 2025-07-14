@@ -13,6 +13,8 @@ import java.security.interfaces.RSAPrivateKey;
 import java.security.interfaces.RSAPublicKey;
 import java.util.Optional;
 import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
@@ -32,6 +34,8 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 public class SecurityConfig {
+
+  private static final Logger logger = LoggerFactory.getLogger(SecurityConfig.class);
 
   @Bean
   @Order(1)
@@ -59,10 +63,8 @@ public class SecurityConfig {
   public RegisteredClientRepository registeredClientRepository(UserRepository userRepository) {
 
     Optional<UserEntity> result = userRepository.findById(1);
-
-    System.out.println("HELLLLLLLLLLLLLOOOOOOOOOOOOOOOOOOO");
-
-    System.out.println("IS PRESENTTT??? " + result.isPresent());
+    logger.info("Anbei meine Daten:");
+    logger.info(result.get().toString());
 
     RegisteredClient registeredClient =
         RegisteredClient.withId(UUID.randomUUID().toString())
