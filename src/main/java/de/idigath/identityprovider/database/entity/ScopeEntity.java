@@ -17,11 +17,11 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 /**
- * Represents a scope (permission) that can be assigned to a user.
+ * Represents a scope (permission) that can be assigned to a client.
  *
  * <p>This entity maps to the {@code scopes} table and participates in a many-to-many relationship
- * with the {@link UserEntity} entity. The relationship is owned by the {@code User} side, making
- * this the inverse (non-owning) side.
+ * with the {@link ClientEntity} entity. The relationship is owned by the {@code client} side,
+ * making this the inverse (non-owning) side.
  */
 @Entity
 @Data
@@ -42,5 +42,5 @@ public class ScopeEntity {
   @ManyToMany(mappedBy = "scopes", fetch = FetchType.LAZY)
   @ToString.Exclude
   @EqualsAndHashCode.Exclude
-  private Set<UserEntity> users = new HashSet<>();
+  private Set<ClientEntity> clients = new HashSet<>();
 }

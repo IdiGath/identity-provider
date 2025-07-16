@@ -21,27 +21,27 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 /**
- * Represents a user entity, primarily used for authentication and authorization.
+ * Represents a client entity, primarily used for authentication and authorization.
  *
- * <p>This entity maps to the {@code users} table and holds a many-to-many relationship with {@link
- * ScopeEntity} entities, which is managed via the {@code user_scopes} join table.
+ * <p>This entity maps to the {@code clients} table and holds a many-to-many relationship with
+ * {@link ScopeEntity} entities, which is managed via the {@code client_scopes} join table.
  */
 @Entity
 @Data
 @NoArgsConstructor
-@Table(name = "users", schema = "public")
-public class UserEntity {
+@Table(name = "clients", schema = "public")
+public class ClientEntity {
 
   // id SERIAL PRIMARY KEY
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Integer id;
 
-  // username VARCHAR(50) NOT NULL UNIQUE
+  // clientname VARCHAR(50) NOT NULL UNIQUE
   @NotBlank
   @Column(length = 50, nullable = false, unique = true)
   @Size(min = 3, max = 50)
-  private String username;
+  private String clientname;
 
   // email VARCHAR(100) NOT NULL UNIQUE
   @NotBlank
@@ -62,9 +62,9 @@ public class UserEntity {
   // the database when explicitly accessed.
   @ManyToMany(fetch = FetchType.LAZY)
   @JoinTable(
-      name = "user_scopes",
+      name = "client_scopes",
       schema = "public",
-      joinColumns = @JoinColumn(name = "user_id"),
+      joinColumns = @JoinColumn(name = "client_id"),
       inverseJoinColumns = @JoinColumn(name = "scope_id"))
   @ToString.Exclude
   @EqualsAndHashCode.Exclude

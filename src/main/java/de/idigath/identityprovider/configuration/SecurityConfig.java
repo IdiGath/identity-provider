@@ -5,8 +5,8 @@ import com.nimbusds.jose.jwk.RSAKey;
 import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
 import com.nimbusds.jose.jwk.source.JWKSource;
 import com.nimbusds.jose.proc.SecurityContext;
-import de.idigath.identityprovider.database.entity.UserEntity;
-import de.idigath.identityprovider.database.repository.UserRepository;
+import de.idigath.identityprovider.database.entity.ClientEntity;
+import de.idigath.identityprovider.database.repository.ClientRepository;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
 import java.security.interfaces.RSAPrivateKey;
@@ -60,9 +60,9 @@ public class SecurityConfig {
   }
 
   @Bean
-  public RegisteredClientRepository registeredClientRepository(UserRepository userRepository) {
+  public RegisteredClientRepository registeredClientRepository(ClientRepository clientRepository) {
 
-    Optional<UserEntity> result = userRepository.findByUsername("gateway-client");
+    Optional<ClientEntity> result = clientRepository.findByClientname("gateway-client");
     logger.info("Anbei meine Daten:");
     logger.info(result.get().toString());
 

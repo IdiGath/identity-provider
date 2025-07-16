@@ -1,41 +1,45 @@
-CREATE SCHEMA authentication.public;
 DO
-$do$
+$$
 BEGIN
    IF NOT EXISTS (
       SELECT FROM pg_catalog.pg_roles WHERE rolname = 'identityprovider'
    ) THEN
-      CREATE ROLE identityprovider LOGIN PASSWORD '${JAVA_USER_PASSWORD}';
+      CREATE ROLE identityprovider LOGIN PASSWORD 'javapwd';
    END IF;
 END
-$do$;
-GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO identityprovider;
+$$
+LANGUAGE plpgsql;
 
-CREATE TABLE IF NOT EXISTS public.users (
+CREATE TABLE IF NOT EXISTS public.clients (
 	id SERIAL PRIMARY KEY,
-	username VARCHAR(50) NOT NULL UNIQUE, 
+	clientname VARCHAR(50) NOT NULL UNIQUE, 
 	email VARCHAR(100) NOT NULL UNIQUE, 
 	password_hash TEXT NOT NULL, 
 	last_pwd_update TIMESTAMP
-							);
+);
 
 CREATE TABLE IF NOT EXISTS public.scopes (
 	id SERIAL PRIMARY KEY,
 	scopename VARCHAR(50) NOT NULL UNIQUE
 );		
 
-CREATE TABLE IF NOT EXISTS public.user_scopes (
-user_id INTEGER NOT NULL, 
-scope_id INTEGER NOT NULL,
-PRIMARY KEY (user_id, scope_id),
-CONSTRAINT fk_user 
-	FOREIGN KEY (user_id)
-	REFERENCES public.users(id)
-	ON DELETE CASCADE,
-CONSTRAINT fk_scope
-	FOREIGN KEY (scope_id)
-	REFERENCES public.scopes(id)
-	ON DELETE CASCADE
+CREATE TABLE IF NOT EXISTS public.client_scopes (
+	client_id INTEGER NOT NULL, 
+	scope_id INTEGER NOT NULL,
+	PRIMARY KEY (client_id, scope_id),
+	CONSTRAINT fk_client 
+		FOREIGN KEY (client_id)
+		REFERENCES public.clients(id)
+		ON DELETE CASCADE,
+	CONSTRAINT fk_scope
+		FOREIGN KEY (scope_id)
+		REFERENCES public.scopes(id)
+		ON DELETE CASCADE
 );
 
-COMMIT; 
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO identityprovider;
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO identityprovider;
+
+COMMIT;
