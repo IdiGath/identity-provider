@@ -1,7 +1,10 @@
 package de.idigath.identityprovider.database.repository;
 
+import de.idigath.identityprovider.database.entity.ClientEntity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.lang.Nullable;
+import org.springframework.security.oauth2.core.AuthorizationGrantType;
+import org.springframework.security.oauth2.core.ClientAuthenticationMethod;
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClient;
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClientRepository;
 import org.springframework.stereotype.Repository;
@@ -18,21 +21,40 @@ public class JpaRegisteredClientRepository implements RegisteredClientRepository
 
   @Override
   public void save(RegisteredClient registeredClient) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'save'");
+    throw new UnsupportedOperationException(
+        "Unimplemented method 'save' because registration for technical clients should be done via"
+            + " INSERT in DB");
   }
 
   @Override
   @Nullable
   public RegisteredClient findById(String id) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'findById'");
+
+    return clientRepository
+        .findById(Integer.valueOf(id))
+        .map(this::mapClientEntityToRegisteredClient)
+        .orElse(null);
   }
 
   @Override
   @Nullable
   public RegisteredClient findByClientId(String clientId) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'findByClientId'");
+
+    return clientRepository
+        .findByClientname(clientId)
+        .map(this::mapClientEntityToRegisteredClient)
+        .orElse(null);
+  }
+
+  private RegisteredClient mapClientEntityToRegisteredClient(ClientEntity clientEntity) {
+
+    return RegisteredClient.withId(clientEntity.getId().toString())
+        .clientId(clientEntity.getClientname())
+        .clientSecret(clientEntity.getPassword())
+        .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
+        .authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
+        .scopes(
+            scopes -> clientEntity.getScopes().forEach(scope -> scopes.add(scope.getScopename())))
+        .build();
   }
 }
