@@ -1,6 +1,7 @@
 package de.idigath.identityprovider.database.repository;
 
 import de.idigath.identityprovider.database.entity.ClientEntity;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.lang.Nullable;
 import org.springframework.security.oauth2.core.AuthorizationGrantType;
@@ -10,6 +11,7 @@ import org.springframework.security.oauth2.server.authorization.client.Registere
 import org.springframework.stereotype.Repository;
 
 @Repository
+@Slf4j
 public class JpaRegisteredClientRepository implements RegisteredClientRepository {
 
   private ClientRepository clientRepository;
@@ -21,7 +23,7 @@ public class JpaRegisteredClientRepository implements RegisteredClientRepository
 
   @Override
   public void save(RegisteredClient registeredClient) {
-    throw new UnsupportedOperationException(
+    log.debug(
         "Unimplemented method 'save' because registration for technical clients should be done via"
             + " INSERT in DB");
   }
