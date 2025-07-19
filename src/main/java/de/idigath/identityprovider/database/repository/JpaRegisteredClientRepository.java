@@ -50,7 +50,7 @@ public class JpaRegisteredClientRepository implements RegisteredClientRepository
 
     return RegisteredClient.withId(clientEntity.getId().toString())
         .clientId(clientEntity.getClientname())
-        .clientSecret(clientEntity.getPassword())
+        .clientSecret("{noop}" + clientEntity.getPassword())
         .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
         .authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
         .scopes(
