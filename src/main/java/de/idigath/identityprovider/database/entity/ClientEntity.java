@@ -54,6 +54,10 @@ public class ClientEntity {
   @Column(nullable = false, name = "password_hash", columnDefinition = "TEXT")
   private String password;
 
+  // salt VARCHAR(50) NOT NULL
+  @Column(length = 50, nullable = false, name = "salt")
+  private String salt;
+
   // last_pwd_update TIMESTAMP
   @Column(name = "last_pwd_update")
   private LocalDateTime lastPwdUpdate;
