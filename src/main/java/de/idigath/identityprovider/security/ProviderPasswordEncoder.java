@@ -1,20 +1,24 @@
 package de.idigath.identityprovider.security;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 public class ProviderPasswordEncoder implements PasswordEncoder {
 
-  // TODO: Which one Password-Encoder should i use?
+  PasswordEncoder bcrypt = new BCryptPasswordEncoder();
+
+  @Value("${PEPPER}")
+  String pepper;
 
   @Override
   public String encode(CharSequence rawPassword) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'encode'");
+    return bcrypt.encode(rawPassword.toString() + pepper);
   }
 
   @Override
   public boolean matches(CharSequence rawPassword, String encodedPassword) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'matches'");
+
+    return bcrypt.matches(rawPassword + pepper, encodedPassword);
   }
 }

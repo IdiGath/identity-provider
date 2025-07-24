@@ -9,16 +9,20 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
 public class ClientAuthenticationProvider implements AuthenticationProvider {
 
   private final ClientRepository clientRepository;
+  private final PasswordEncoder passwordEncoder;
 
   @Autowired
-  public ClientAuthenticationProvider(ClientRepository clientRepository) {
+  public ClientAuthenticationProvider(
+      ClientRepository clientRepository, PasswordEncoder passwordEncoder) {
     this.clientRepository = clientRepository;
+    this.passwordEncoder = passwordEncoder;
   }
 
   @Override
@@ -34,7 +38,7 @@ public class ClientAuthenticationProvider implements AuthenticationProvider {
 
     ClientEntity client = clientOpt.get();
 
-    // TODO: Implement PWD-Check
+    passwordEncoder.matches(authtSecret, client.getPassword());
 
     return new UsernamePasswordAuthenticationToken(clientOpt, client);
   }
