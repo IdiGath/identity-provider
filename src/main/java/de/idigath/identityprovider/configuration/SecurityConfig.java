@@ -5,6 +5,8 @@ import com.nimbusds.jose.jwk.RSAKey;
 import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
 import com.nimbusds.jose.jwk.source.JWKSource;
 import com.nimbusds.jose.proc.SecurityContext;
+import de.idigath.identityprovider.database.repository.ClientRepository;
+import de.idigath.identityprovider.security.IdigathOAuthFilter;
 import de.idigath.identityprovider.security.ProviderPasswordEncoder;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
@@ -22,20 +24,25 @@ import org.springframework.security.oauth2.server.authorization.config.annotatio
 import org.springframework.security.oauth2.server.authorization.config.annotation.web.configurers.OAuth2AuthorizationServerConfigurer;
 import org.springframework.security.oauth2.server.authorization.settings.AuthorizationServerSettings;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
 
 @Configuration
 public class SecurityConfig {
 
   @Bean
   @Order(1)
-  public SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http)
+  public SecurityFilterChain authorizationServerSecurityFilterChain(
+      HttpSecurity http, ClientRepository clientRepository, PasswordEncoder passwordEncoder)
       throws Exception {
-    OAuth2AuthorizationServerConfigurer authorizationServerConfigurer =
+    OAuth2AuthorizationServerConfigurer configurer =
         OAuth2AuthorizationServerConfigurer.authorizationServer();
 
-    http.securityMatcher(authorizationServerConfigurer.getEndpointsMatcher())
-        .with(authorizationServerConfigurer, Customizer.withDefaults())
-        .authorizeHttpRequests(authorize -> authorize.anyRequest().authenticated());
+    http.securityMatcher(configurer.getEndpointsMatcher())
+        .with(configurer, Customizer.withDefaults())
+        .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+        .addFilterBefore(
+            new IdigathOAuthFilter(clientRepository, passwordEncoder),
+            BasicAuthenticationFilter.class);
 
     return http.build();
   }
