@@ -29,17 +29,22 @@ public class SecurityConfig {
   @Bean
   @Order(1)
   public SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http) throws Exception {
-    OAuth2AuthorizationServerConfiguration.applyDefaultSecurity(http);
-    return http.formLogin(Customizer.withDefaults()).build();
+    OAuth2AuthorizationServerConfigurer configurer =
+        OAuth2AuthorizationServerConfigurer.authorizationServer();
+    http.securityMatcher(configurer.getEndpointsMatcher());
+    http.with(configurer, Customizer.withDefaults());
+    return http.build();
   }
 
   @Bean
   @Order(2)
   public SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
-    http.authorizeHttpRequests(authorize -> authorize.anyRequest().denyAll());
+    http.authorizeHttpRequests(authorize -> authorize.anyRequest().authenticated())
+        .formLogin(Customizer.withDefaults());
     return http.build();
   }
 
+  
   @Bean
   public PasswordEncoder passwordEncoder() {
     return new ProviderPasswordEncoder();
