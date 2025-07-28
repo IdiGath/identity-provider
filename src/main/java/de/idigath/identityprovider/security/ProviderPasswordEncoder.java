@@ -9,7 +9,7 @@ public class ProviderPasswordEncoder implements PasswordEncoder {
   PasswordEncoder bcrypt = new BCryptPasswordEncoder();
 
   @Value("${PEPPER}")
-  String pepper;
+  private String pepper;
 
   @Override
   public String encode(CharSequence rawPassword) {
