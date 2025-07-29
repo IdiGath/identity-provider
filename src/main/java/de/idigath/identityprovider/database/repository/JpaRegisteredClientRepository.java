@@ -10,6 +10,12 @@ import org.springframework.security.oauth2.server.authorization.client.Registere
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClientRepository;
 import org.springframework.stereotype.Repository;
 
+/**
+ * Central class that implements OAuth 2.0 logic. Http-Filter from the Configuration class redirects
+ * authorization service calls into this class. At the currect stage it should not be possible
+ * create new clients with this class, to block any updates in the table "clients" and keep it safe
+ * from the changes. New clients should be inserted in the Database with the script.
+ */
 @Repository
 @Slf4j
 public class JpaRegisteredClientRepository implements RegisteredClientRepository {

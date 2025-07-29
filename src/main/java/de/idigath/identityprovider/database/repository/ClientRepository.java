@@ -5,6 +5,7 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+/** JPA-Repostiry to access data in the table "clients". */
 public interface ClientRepository extends JpaRepository<ClientEntity, Integer> {
 
   @EntityGraph(attributePaths = {"scopes"})
