@@ -25,6 +25,14 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SecurityConfig {
 
+  /**
+   * Mapping of the Http-Request to the authorization server. This bean is placed first to map all
+   * authorisation server URIs before the other filter apllies its logic.
+   *
+   * @param http Incomming SecurityFilterChain
+   * @return Modified SecurityFilterChain
+   * @throws Exception http exception from the parent class
+   */
   @Bean
   @Order(1)
   public SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http)
@@ -36,6 +44,13 @@ public class SecurityConfig {
     return http.build();
   }
 
+  /**
+   * Filter for other HTTP-Calls.
+   *
+   * @param http Incomming SecurityFilterChain
+   * @return Modified SecurityFilterChain
+   * @throws Exception http exception from the parent class
+   */
   @Bean
   @Order(2)
   public SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
@@ -43,6 +58,11 @@ public class SecurityConfig {
     return http.build();
   }
 
+  /**
+   * Custom Bean Definition of the PasswordEncoder.
+   *
+   * @return custom PasswordEncoder-Class for the Spring Applicaiton
+   */
   @Bean
   public PasswordEncoder passwordEncoder() {
     return new ProviderPasswordEncoder();
