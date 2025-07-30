@@ -1,22 +1,45 @@
-CREATE DATABASE authentication; 
-CREATE SCHEMA authentication.public;
 DO
-$do$
+$$
 BEGIN
    IF NOT EXISTS (
       SELECT FROM pg_catalog.pg_roles WHERE rolname = 'identityprovider'
    ) THEN
-      CREATE ROLE identityprovider LOGIN PASSWORD '{{PASSWORD}}';
+      CREATE ROLE identityprovider LOGIN PASSWORD 'javapwd';
    END IF;
 END
-$do$;
+$$
+LANGUAGE plpgsql;
+
+CREATE TABLE IF NOT EXISTS public.clients (
+	id SERIAL PRIMARY KEY,
+	clientname VARCHAR(50) NOT NULL UNIQUE, 
+	email VARCHAR(100) NOT NULL UNIQUE, 
+	password_hash TEXT NOT NULL,
+	last_pwd_update TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS public.scopes (
+	id SERIAL PRIMARY KEY,
+	scopename VARCHAR(50) NOT NULL UNIQUE
+);		
+
+CREATE TABLE IF NOT EXISTS public.client_scopes (
+	client_id INTEGER NOT NULL, 
+	scope_id INTEGER NOT NULL,
+	PRIMARY KEY (client_id, scope_id),
+	CONSTRAINT fk_client 
+		FOREIGN KEY (client_id)
+		REFERENCES public.clients(id)
+		ON DELETE CASCADE,
+	CONSTRAINT fk_scope
+		FOREIGN KEY (scope_id)
+		REFERENCES public.scopes(id)
+		ON DELETE CASCADE
+);
+
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO identityprovider;
 
-CREATE TABLE IF NOT EXISTS blog_users (
-	id SERIAL PRIMARY KEY,
-	username VARCHAR(50) NOT NULL UNIQUE, 
-	email VARCHAR(100) NOT NULL UNIQUE, 
-	password_hash TEXT NOT NULL, 
-	last_pwd_update TIMESTAMP
-							);
-COMMIT; 
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO identityprovider;
+
+COMMIT;
