@@ -2,6 +2,7 @@ package de.idigath.identityprovider.database.repository;
 
 import de.idigath.identityprovider.database.entity.ClientEntity;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.NotImplementedException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.lang.Nullable;
 import org.springframework.security.oauth2.core.AuthorizationGrantType;
@@ -38,10 +39,9 @@ public class JpaRegisteredClientRepository implements RegisteredClientRepository
   @Nullable
   public RegisteredClient findById(String id) {
 
-    return clientRepository
-        .findById(Integer.valueOf(id))
-        .map(this::mapClientEntityToRegisteredClient)
-        .orElse(null);
+    log.debug("Unimplemented method 'findById' the search is only possible with clientId");
+    throw new NotImplementedException(
+        "Unimplemented method 'findById' the search is only possible with clientId");
   }
 
   @Override
