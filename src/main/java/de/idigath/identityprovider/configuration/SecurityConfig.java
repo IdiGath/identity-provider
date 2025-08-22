@@ -5,12 +5,20 @@ import com.nimbusds.jose.jwk.RSAKey;
 import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
 import com.nimbusds.jose.jwk.source.JWKSource;
 import com.nimbusds.jose.proc.SecurityContext;
-import de.idigath.identityprovider.security.KeyGenerator;
 import de.idigath.identityprovider.security.ProviderPasswordEncoder;
-import java.security.KeyPair;
+import java.io.FileReader;
+import java.io.IOException;
+import java.security.KeyFactory;
+import java.security.NoSuchAlgorithmException;
+import java.security.PrivateKey;
+import java.security.PublicKey;
 import java.security.interfaces.RSAPrivateKey;
 import java.security.interfaces.RSAPublicKey;
+import java.security.spec.InvalidKeySpecException;
+import java.security.spec.PKCS8EncodedKeySpec;
+import java.security.spec.X509EncodedKeySpec;
 import java.util.UUID;
+import org.bouncycastle.util.io.pem.PemReader;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
@@ -59,6 +67,10 @@ import org.springframework.security.web.SecurityFilterChain;
  */
 @Configuration
 public class SecurityConfig {
+
+  private static final String RSA = "RSA";
+  private static final String PRIVATE_KEY_FILE = "private.pem";
+  private static final String PUBLIC_KEY_FILE = "public.pem";
 
   /**
    * <pre>
@@ -150,15 +162,42 @@ public class SecurityConfig {
   }
 
   /**
-   * JWTDecoder and JWTEncoder will be automaticly created from Springю
+   * <pre>
+   * =============================================================================
+   * EN: Provides a JWKSource bean for JWT (JSON Web Token) encoding and decoding.
+   *     The JWTEncoder and JWTDecoder beans are automatically created by Spring
+   *     based on this JWKSource. The method uses RSA keys (public and private)
+   *     to create a JWKSet for JWT operations.
    *
-   * @return
+   *     The RSA key pair is generated with a random UUID as the key ID.
+   *
+   * @return JWKSource&lt;SecurityContext&gt; instance for JWT operations
+   * =============================================================================
+   * DE: Stellt einen JWKSource-Bean für die Kodierung und Dekodierung von JWT
+   *     (JSON Web Token) bereit. Die JWTEncoder- und JWTDecoder-Beans werden
+   *     automatisch von Spring basierend auf diesem JWKSource erstellt.
+   *     Die Methode verwendet RSA-Schlüssel (öffentlich und privat), um ein JWKSet
+   *     für JWT-Operationen zu erstellen.
+   *
+   *     Das RSA-Schlüsselpaar wird mit einer zufälligen UUID als Schlüssel-ID generiert.
+   *
+   * @return JWKSource&lt;SecurityContext&gt;-Instanz für JWT-Operationen
+   * =============================================================================
+   * RU: Предоставляет JWKSource для кодирования и декодирования JWT (JSON Web Token).
+   *     Бины JWTEncoder и JWTDecoder автоматически создаются Spring на основе
+   *     этого JWKSource. Метод использует пару RSA-ключей (публичный и приватный)
+   *     для создания JWKSet, необходимого для операций с JWT.
+   *
+   *     Пара ключей RSA генерируется с случайным UUID в качестве идентификатора ключа.
+   *
+   * @return Экземпляр JWKSource&lt;SecurityContext&gt; для операций с JWT
+   * =============================================================================
+   * </pre>
    */
   @Bean
   public JWKSource<SecurityContext> jwkSource() {
-    KeyPair keyPair = KeyGenerator.generateRsaKey();
-    RSAPublicKey publicKey = (RSAPublicKey) keyPair.getPublic();
-    RSAPrivateKey privateKey = (RSAPrivateKey) keyPair.getPrivate();
+    RSAPublicKey publicKey = (RSAPublicKey) getPublicKey();
+    RSAPrivateKey privateKey = (RSAPrivateKey) getPrivateKey();
     RSAKey rsaKey =
         new RSAKey.Builder(publicKey)
             .privateKey(privateKey)
@@ -166,5 +205,27 @@ public class SecurityConfig {
             .build();
     JWKSet jwkSet = new JWKSet(rsaKey);
     return new ImmutableJWKSet<>(jwkSet);
+  }
+
+  private PrivateKey getPrivateKey() {
+    try (FileReader keyReader = new FileReader(PRIVATE_KEY_FILE);
+        PemReader pemReader = new PemReader(keyReader)) {
+      PKCS8EncodedKeySpec privateKeySpec =
+          new PKCS8EncodedKeySpec(pemReader.readPemObject().getContent());
+      return KeyFactory.getInstance(RSA).generatePrivate(privateKeySpec);
+    } catch (IOException | InvalidKeySpecException | NoSuchAlgorithmException e) {
+      throw new IllegalStateException(e);
+    }
+  }
+
+  private PublicKey getPublicKey() {
+    try (FileReader keyReader = new FileReader(PUBLIC_KEY_FILE);
+        PemReader pemReader = new PemReader(keyReader)) {
+      X509EncodedKeySpec publicKeySpec =
+          new X509EncodedKeySpec(pemReader.readPemObject().getContent());
+      return KeyFactory.getInstance(RSA).generatePublic(publicKeySpec);
+    } catch (IOException | InvalidKeySpecException | NoSuchAlgorithmException e) {
+      throw new IllegalStateException(e);
+    }
   }
 }
