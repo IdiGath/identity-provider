@@ -17,38 +17,13 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 /**
+ * Represents a scope (permission) that can be assigned to a client in the system. This entity is
+ * mapped to the {@code scopes} database table and participates in a many-to-many relationship with
+ * {@link ClientEntity}. The relationship is managed by the {@code ClientEntity} side, making this
+ * the inverse (non-owning) side.
  *
- *
- * <pre>
- * =============================================================================
- * EN: Represents a scope (permission) that can be assigned to a client in the system.
- * This entity is mapped to the {@code scopes} database table and participates in
- * a many-to-many relationship with {@link ClientEntity}. The relationship is
- * managed by the {@code ClientEntity} side, making this the inverse (non-owning) side.
- *
- * The scope defines a specific permission or access level that can be granted to clients.
- * It ensures granular control over client capabilities within the system.
- * =============================================================================
- * DE: Stellt einen Scope (Berechtigung) dar, der einem Client im System zugewiesen
- * werden kann. Diese Entität wird auf die {@code scopes}-Datenbanktabelle
- * abgebildet und nimmt an einer Many-to-Many-Beziehung mit {@link ClientEntity} teil.
- * Die Beziehung wird von der {@code ClientEntity}-Seite verwaltet, wodurch dies
- * die inverse (nicht besitzende) Seite ist.
- *
- * Der Scope definiert eine spezifische Berechtigung oder Zugriffsebene, die Clients
- * gewährt werden kann. Er ermöglicht eine feingranulare Steuerung der Client-Fähigkeiten
- * innerhalb des Systems.
- * =============================================================================
- * RU: Представляет область доступа (разрешение), которая может быть назначена клиенту
- * в системе. Эта сущность сопоставлена с таблицей {@code scopes} в базе данных
- * и участвует в связи "многие ко многим" с {@link ClientEntity}. Связь управляется
- * со стороны {@code ClientEntity}, что делает эту сторону обратной (не владеющей).
- *
- * Область доступа определяет конкретное разрешение или уровень доступа, который
- * может быть предоставлен клиентам. Обеспечивает гибкий контроль за возможностями
- * клиентов в системе.
- * =============================================================================
- * </pre>
+ * <p>The scope defines a specific permission or access level that can be granted to clients. It
+ * ensures granular control over client capabilities within the system.
  *
  * @see ClientEntity
  * @see jakarta.persistence.Entity

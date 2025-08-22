@@ -1,20 +1,6 @@
-# =============================================================================
-# EN: This file is used by Spring Boot to discover and register custom components,
+# This file is used by Spring Boot to discover and register custom components,
 # such as EnvironmentPostProcessors, that are not part of the standard Spring Boot
 # auto-configuration. In this case, it registers the DotenvEnvironmentPostProcessor,
 # which allows the application to load environment variables from a .env file.
-# =============================================================================
-# DE: Diese Datei wird von Spring Boot verwendet, um benutzerdefinierte Komponenten
-# wie EnvironmentPostProcessors zu erkennen und zu registrieren, die nicht Teil
-# der Standard-Spring-Boot-Autokonfiguration sind. In diesem Fall wird der
-# DotenvEnvironmentPostProcessor registriert, der es der Anwendung ermöglicht,
-# Umgebungsvariablen aus einer .env-Datei zu laden.
-# =============================================================================
-# RU: Этот файл используется Spring Boot для обнаружения и регистрации
-# пользовательских компонентов, таких как EnvironmentPostProcessors, которые не
-# входят в стандартную автоконфигурацию Spring Boot. В данном случае здесь
-# регистрируется DotenvEnvironmentPostProcessor, который позволяет приложению
-# загружать переменные окружения из файла .env.
-# =============================================================================
 org.springframework.boot.env.EnvironmentPostProcessor=\
 de.idigath.identityprovider.configuration.DotenvEnvironmentPostProcessor

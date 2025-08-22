@@ -21,27 +21,9 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 /**
- *
- *
- * <pre>
- * =============================================================================
- * EN: Represents a client entity, primarily used for authentication and authorization
- * within the system. This entity is mapped to the {@code clients} database table
- * and maintains a many-to-many relationship with {@link ScopeEntity} via the
- * {@code client_scopes} join table.
- * =============================================================================
- * DE: Stellt eine Client-Entität dar, die hauptsächlich für Authentifizierung und
- * Autorisierung im System verwendet wird. Diese Entität wird auf die
- * {@code clients}-Datenbanktabelle abgebildet und verwaltet eine Many-to-Many-
- * Beziehung zu {@link ScopeEntity} über die Verbindungstabelle
- * {@code client_scopes}.
- * =============================================================================
- * RU: Представляет сущность клиента, используемую в первую очередь для аутентификации
- * и авторизации в системе. Эта сущность сопоставлена с таблицей {@code clients}
- * в базе данных и поддерживает связь "многие ко многим" с {@link ScopeEntity}
- * через промежуточную таблицу {@code client_scopes}.
- * =============================================================================
- * </pre>
+ * Represents a client entity, primarily used for authentication and authorization within the
+ * system. This entity is mapped to the {@code clients} database table and maintains a many-to-many
+ * relationship with {@link ScopeEntity} via the {@code client_scopes} join table.
  *
  * @see ScopeEntity
  * @see jakarta.persistence.Entity
