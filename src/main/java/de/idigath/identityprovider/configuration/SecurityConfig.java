@@ -36,7 +36,6 @@ import org.springframework.security.web.SecurityFilterChain;
  * rules for all other endpoints - Password encoding strategy - JWT key generation and management
  *
  * @see org.springframework.context.annotation.Configuration
- * @see org.springframework.security.config.annotation.web.configuration.EnableWebSecurity
  */
 @Configuration
 public class SecurityConfig {
@@ -46,35 +45,61 @@ public class SecurityConfig {
   private static final String PUBLIC_KEY_FILE = "public.pem";
 
   /**
-   * Configures security filter chain for OAuth2 authorization server endpoints. This chain is
-   * applied first (highest priority) to handle authorization server URIs.
+   * Configures the main security filter chain for the OAuth2 Authorization Server. This chain has
+   * the highest priority and handles all standard OAuth2 endpoints.
    *
-   * @param http Incoming HttpSecurity configuration
-   * @return Configured SecurityFilterChain for authorization server
-   * @throws Exception if configuration fails
+   * @param http The HttpSecurity to configure.
+   * @return The configured SecurityFilterChain.
+   * @throws Exception If an error occurs during configuration.
    */
   @Bean
   @Order(1)
   public SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http)
       throws Exception {
-    OAuth2AuthorizationServerConfigurer configurer =
-        OAuth2AuthorizationServerConfigurer.authorizationServer();
-    http.securityMatcher(configurer.getEndpointsMatcher());
-    http.with(configurer, Customizer.withDefaults());
+    OAuth2AuthorizationServerConfigurer authorizationServerConfigurer =
+        new OAuth2AuthorizationServerConfigurer();
+    http.securityMatcher(authorizationServerConfigurer.getEndpointsMatcher());
+
+    http.with(authorizationServerConfigurer, Customizer.withDefaults());
     return http.build();
   }
 
   /**
-   * Configures default security filter chain for all other endpoints.
+   * Configures the default security filter chain for all other requests. This chain has a lower
+   * priority and handles application-specific endpoints, Swagger UI, etc. It also explicitly blocks
+   * unused OAuth2 endpoints that are not needed for the M2M flow.
    *
-   * @param http Incoming HttpSecurity configuration
-   * @return Configured SecurityFilterChain for default security
-   * @throws Exception if configuration fails
+   * @param http The HttpSecurity to configure.
+   * @return The configured SecurityFilterChain.
+   * @throws Exception If an error occurs during configuration.
    */
   @Bean
   @Order(2)
   public SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
-    http.authorizeHttpRequests(authorize -> authorize.anyRequest().denyAll());
+    http.authorizeHttpRequests(
+        authorize ->
+            authorize
+                // Block unused OAuth2 endpoints explicitly
+                .requestMatchers(
+                    DeniedEndpoint.AUTHORIZE.toString(),
+                    DeniedEndpoint.PAR.toString(),
+                    DeniedEndpoint.DEVICE_AUTHORIZATION.toString(),
+                    DeniedEndpoint.DEVICE_VERIFICATION.toString(),
+                    DeniedEndpoint.INTROSPECT.toString(),
+                    DeniedEndpoint.REVOKE.toString(),
+                    DeniedEndpoint.USERINFO.toString(),
+                    DeniedEndpoint.LOGOUT.toString(),
+                    DeniedEndpoint.REGISTER.toString())
+                .denyAll()
+                // Allow public access to Swagger UI
+                .requestMatchers(
+                    PermittedEndpoint.API_DOCS.toString(),
+                    PermittedEndpoint.SWAGGER.toString(),
+                    PermittedEndpoint.SWAGGER_HTML.toString())
+                .permitAll()
+                // All other requests must be authenticated
+                .anyRequest()
+                .authenticated());
     return http.build();
   }
 
@@ -89,13 +114,10 @@ public class SecurityConfig {
   }
 
   /**
-   * Provides a JWKSource bean for JWT (JSON Web Token) encoding and decoding. The JWTEncoder and
-   * JWTDecoder beans are automatically created by Spring based on this JWKSource. The method uses
-   * RSA keys (public and private) to create a JWKSet for JWT operations.
+   * Provides a JWKSource bean for JWT (JSON Web Token) encoding and decoding. The method uses RSA
+   * keys to create a JWKSet for JWT operations.
    *
-   * <p>The RSA key pair is generated with a random UUID as the key ID.
-   *
-   * @return JWKSource&lt;SecurityContext&gt; instance for JWT operations
+   * @return JWKSource&lt;SecurityContext&gt; instance for JWT operations.
    */
   @Bean
   public JWKSource<SecurityContext> jwkSource() {
@@ -117,7 +139,7 @@ public class SecurityConfig {
           new PKCS8EncodedKeySpec(pemReader.readPemObject().getContent());
       return KeyFactory.getInstance(RSA).generatePrivate(privateKeySpec);
     } catch (IOException | InvalidKeySpecException | NoSuchAlgorithmException e) {
-      throw new IllegalStateException(e);
+      throw new IllegalStateException("Failed to read private key: " + PRIVATE_KEY_FILE, e);
     }
   }
 
@@ -128,7 +150,7 @@ public class SecurityConfig {
           new X509EncodedKeySpec(pemReader.readPemObject().getContent());
       return KeyFactory.getInstance(RSA).generatePublic(publicKeySpec);
     } catch (IOException | InvalidKeySpecException | NoSuchAlgorithmException e) {
-      throw new IllegalStateException(e);
+      throw new IllegalStateException("Failed to read public key: " + PUBLIC_KEY_FILE, e);
     }
   }
 }
