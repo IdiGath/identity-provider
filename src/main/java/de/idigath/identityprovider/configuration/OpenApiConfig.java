@@ -1,17 +1,29 @@
 package de.idigath.identityprovider.configuration;
 
+import io.swagger.v3.oas.models.*;
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.media.*;
+import io.swagger.v3.oas.models.parameters.RequestBody;
+import io.swagger.v3.oas.models.responses.*;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
+import java.util.List;
 import org.springdoc.core.customizers.OpenApiCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
 
 /** Configuration for OpenAPI documentation (Swagger UI). */
 @Configuration
 public class OpenApiConfig {
+
+  private static final String BASIC_AUTH_KEY = "basicAuth";
+  private static final String BASIC_AUTH_SCHEME = "basic";
+  private static final String OBJECT_SCHEME = "object";
+  private static final String STRING_SCHEME = "string";
+  private static final String FORM_URLENCODED = "application/x-www-form-urlencoded";
 
   /**
    * Creates the base OpenAPI bean with general information and security schemes.
@@ -25,8 +37,8 @@ public class OpenApiConfig {
         .components(
             new Components()
                 .addSecuritySchemes(
-                    "basicAuth",
-                    new SecurityScheme().type(SecurityScheme.Type.HTTP).scheme("basic")));
+                    BASIC_AUTH_KEY,
+                    new SecurityScheme().type(SecurityScheme.Type.HTTP).scheme(BASIC_AUTH_SCHEME)));
   }
 
   /**
@@ -43,76 +55,74 @@ public class OpenApiConfig {
       openApi
           .getPaths()
           .addPathItem(
-              "/oauth2/token",
-              new io.swagger.v3.oas.models.PathItem()
+              PermittedEndpoint.TOKEN.toString(),
+              new PathItem()
                   .post(
-                      new io.swagger.v3.oas.models.Operation()
+                      new Operation()
                           .summary("Token Endpoint")
                           .tags(java.util.List.of(OAUTH_TAG))
                           .security(
-                              java.util.List.of(new SecurityRequirement().addList("basicAuth")))
+                              java.util.List.of(new SecurityRequirement().addList(BASIC_AUTH_KEY)))
                           .requestBody(
-                              new io.swagger.v3.oas.models.parameters.RequestBody()
+                              new RequestBody()
                                   .content(
-                                      new io.swagger.v3.oas.models.media.Content()
+                                      new Content()
                                           .addMediaType(
-                                              "application/x-www-form-urlencoded",
-                                              new io.swagger.v3.oas.models.media.MediaType()
+                                              FORM_URLENCODED,
+                                              new MediaType()
                                                   .schema(
-                                                      new io.swagger.v3.oas.models.media.Schema<>()
-                                                          .type("object")
+                                                      new Schema<>()
+                                                          .type(OBJECT_SCHEME)
                                                           .addProperty(
                                                               "grant_type",
-                                                              new io.swagger.v3.oas.models.media
-                                                                      .Schema<>()
-                                                                  .type("string")
+                                                              new Schema<>()
+                                                                  .type(STRING_SCHEME)
                                                                   .example("client_credentials"))
                                                           .addProperty(
                                                               "scope",
-                                                              new io.swagger.v3.oas.models.media
-                                                                      .Schema<>()
-                                                                  .type("string")
+                                                              new Schema<>()
+                                                                  .type(STRING_SCHEME)
                                                                   .example("grants"))))))
                           .responses(
-                              new io.swagger.v3.oas.models.responses.ApiResponses()
+                              new ApiResponses()
                                   .addApiResponse(
-                                      "200",
-                                      new io.swagger.v3.oas.models.responses.ApiResponse()
-                                          .description("OK")))));
+                                      String.valueOf(HttpStatus.OK.value()),
+                                      new ApiResponse().description("OK"))
+                                  .addApiResponse(
+                                      String.valueOf(HttpStatus.BAD_REQUEST.value()),
+                                      new ApiResponse().description("Wrong client credentials")))));
 
       // JWKS Endpoint
       openApi
           .getPaths()
           .addPathItem(
-              "/oauth2/jwks",
-              new io.swagger.v3.oas.models.PathItem()
+              PermittedEndpoint.JWKS.toString(),
+              new PathItem()
                   .get(
-                      new io.swagger.v3.oas.models.Operation()
+                      new Operation()
                           .summary("JWK Set Endpoint")
-                          .tags(java.util.List.of(OAUTH_TAG))
+                          .tags(List.of(OAUTH_TAG))
                           .responses(
-                              new io.swagger.v3.oas.models.responses.ApiResponses()
+                              new ApiResponses()
                                   .addApiResponse(
-                                      "200",
-                                      new io.swagger.v3.oas.models.responses.ApiResponse()
-                                          .description("OK")))));
+                                      String.valueOf(HttpStatus.OK.value()),
+                                      new ApiResponse().description("OK")))));
 
       // Well-Known Endpoint
       openApi
           .getPaths()
           .addPathItem(
-              "/.well-known/oauth-authorization-server",
-              new io.swagger.v3.oas.models.PathItem()
+              PermittedEndpoint.WELL_KNOWN.toString(),
+              new PathItem()
                   .get(
-                      new io.swagger.v3.oas.models.Operation()
-                          .summary("OIDC Provider Configuration")
-                          .tags(java.util.List.of(OAUTH_TAG))
+                      new Operation()
+                          .summary("Provider Configuration")
+                          .tags(List.of(OAUTH_TAG))
                           .responses(
-                              new io.swagger.v3.oas.models.responses.ApiResponses()
+                              new ApiResponses()
                                   .addApiResponse(
-                                      "200",
-                                      new io.swagger.v3.oas.models.responses.ApiResponse()
-                                          .description("OK")))));
+                                      String.valueOf(HttpStatus.OK.value()),
+                                      new ApiResponse().description("OK")))));
     };
   }
 }
