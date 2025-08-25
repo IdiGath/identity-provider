@@ -17,11 +17,16 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 /**
- * Represents a scope (permission) that can be assigned to a client.
+ * Represents a scope (permission) that can be assigned to a client in the system. This entity is
+ * mapped to the {@code scopes} database table and participates in a many-to-many relationship with
+ * {@link ClientEntity}. The relationship is managed by the {@code ClientEntity} side, making this
+ * the inverse (non-owning) side.
  *
- * <p>This entity maps to the {@code scopes} table and participates in a many-to-many relationship
- * with the {@link ClientEntity} entity. The relationship is owned by the {@code client} side,
- * making this the inverse (non-owning) side.
+ * <p>The scope defines a specific permission or access level that can be granted to clients. It
+ * ensures granular control over client capabilities within the system.
+ *
+ * @see ClientEntity
+ * @see jakarta.persistence.Entity
  */
 @Entity
 @Data

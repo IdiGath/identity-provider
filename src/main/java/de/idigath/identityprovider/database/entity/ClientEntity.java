@@ -21,10 +21,12 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 /**
- * Represents a client entity, primarily used for authentication and authorization.
+ * Represents a client entity, primarily used for authentication and authorization within the
+ * system. This entity is mapped to the {@code clients} database table and maintains a many-to-many
+ * relationship with {@link ScopeEntity} via the {@code client_scopes} join table.
  *
- * <p>This entity maps to the {@code clients} table and holds a many-to-many relationship with
- * {@link ScopeEntity} entities, which is managed via the {@code client_scopes} join table.
+ * @see ScopeEntity
+ * @see jakarta.persistence.Entity
  */
 @Entity
 @Data

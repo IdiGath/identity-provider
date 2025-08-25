@@ -5,6 +5,13 @@ Which accepts users login information and generates JWT with the authorities. It
 
 ## How To
 
+# Generate private key (2048 bits)
+openssl genpkey -algorithm RSA -out private.pem -pkeyopt rsa_keygen_bits:2048
+
+# Extract the public key from the private key
+openssl rsa -pubout -in private.pem -out public.pem
+
+
 Before the service starts you need to start a docker postgres image.
 
 Firs you need to pull a postgres image from dockerhub:
