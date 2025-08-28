@@ -20,7 +20,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
  */
 public class ProviderPasswordEncoder implements PasswordEncoder {
 
-  PasswordEncoder bcrypt = new BCryptPasswordEncoder();
+  private PasswordEncoder bcrypt = new BCryptPasswordEncoder();
 
   @Value("${PEPPER}")
   private String pepper;
