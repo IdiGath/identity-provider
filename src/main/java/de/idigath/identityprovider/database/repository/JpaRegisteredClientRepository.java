@@ -47,7 +47,6 @@ public class JpaRegisteredClientRepository implements RegisteredClientRepository
   @Override
   @Nullable
   public RegisteredClient findByClientId(String clientId) {
-
     return clientRepository
         .findByClientname(clientId)
         .map(this::mapClientEntityToRegisteredClient)
