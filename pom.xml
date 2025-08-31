@@ -122,6 +122,7 @@
 							<goal>exec</goal>
 						</goals>
 						<configuration>
+							<skip>${skip.generate-init}</skip>
 							<executable>sh</executable>
 							<workingDirectory>db</workingDirectory>
 							<arguments>

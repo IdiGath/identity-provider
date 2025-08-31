@@ -20,6 +20,8 @@ https://hub.docker.com/_/postgres/
 ```
 docker pull postgres
 ```
+docker build -t identity-provider:latest -f Dockerfile .
+docker logs identity-provider-app
 
 The next step is to create and run the container.
 Please change your password below and in the init.sql skript
@@ -35,3 +37,16 @@ sudo docker run -d \
   -p 5433:5432 \
   postgres
 ```
+
+```
+docker run -d \
+  -p 8080:8080 \
+  --name identity-provider \
+  -v "$(pwd)/private.pem:/app/private.pem" \
+  -v "$(pwd)/public.pem:/app/public.pem" \
+  identity-provider:latest
+```
+
+docker rmi -f $(docker images -q)
+docker rm -f $(docker ps -a -q)   
+docker-compose up --build  
