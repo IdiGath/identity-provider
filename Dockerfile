@@ -9,6 +9,10 @@ RUN mvn package -DskipTests -Dskip.generate-init=true
 # Create Runtime Environment 
 FROM eclipse-temurin:21-jre
 WORKDIR /identity-provider
+# Remove .env and keys copy for prod
+COPY .env . 
+COPY private.pem . 
+COPY public.pem . 
 COPY --from=build /identity-provider/target/*.jar identity-provider.jar
 EXPOSE 8080
 
