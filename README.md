@@ -1,7 +1,17 @@
+- What is this project about 
+- How it works 
+- Prerequirements for build 
+  - Create .env-File 
+  - Generate Key
+  - Extract private key from the public key 
+  - Build Docker Container via Docker-Compose 
+  - How to insert new User? 
+
+
 # authentication-service
 
 This repository containes the identity provider service.
-Which accepts users login information and generates JWT with the authorities. It is a part from the OAuth 2.0 framework and takes a funktionality of "Google Login" in the [Spring documentation](https://spring.io/projects/spring-authorization-server#overview)
+It is a part from the OAuth 2.0 framework and is based on [Spring Authorization Server](https://spring.io/projects/spring-authorization-server#overview). In the current Version this Repo is nor ready for production use and implementst just a functionality of Machine to Machine (M2M) communication. The registered client sends his credentials via <span style="color: #ff3b30ff;">**basic authentication**</span>   to the <span style="color: #ff3b30ff;">**/oauth2/token**</span>  
 
 ## How To
 
