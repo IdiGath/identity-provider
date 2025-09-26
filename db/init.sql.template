@@ -4,7 +4,7 @@ BEGIN
    IF NOT EXISTS (
       SELECT FROM pg_catalog.pg_roles WHERE rolname = 'identityprovider'
    ) THEN
-      CREATE ROLE identityprovider LOGIN PASSWORD 'javapwd';
+      CREATE ROLE identityprovider LOGIN PASSWORD ${JAVA_USER_PASSWORD};
    END IF;
 END
 $$
