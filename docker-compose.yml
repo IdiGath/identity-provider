@@ -23,6 +23,7 @@ services:
   identity-provider:
     build: .
     container_name: identity-provider
+    image: identity-provider
     ports:
       - "9090:8080"
     environment:
