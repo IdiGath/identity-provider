@@ -4,17 +4,16 @@ networks:
 
 services:
   postgres:
-    image: "postgres"
+    image: "postgres:latest"
     container_name: "authentication-postgres"
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_USER: postgres
-      PGDATA: /var/lib/postgresql/data/pgdata/authentication
       POSTGRES_DB: authentication
+      PGDATA: /var/lib/postgresql/data/authentication
     volumes:
-      - /custom/mount:/var/lib/postgresql/data/authentication
-      - ./db:/docker-entrypoint-initdb.d
-    restart: unless-stopped
+      - postgres_data:/var/lib/postgresql/data/authentication
+      - ./db/target:/docker-entrypoint-initdb.d
     ports:
       - "9091:5432"
     networks:
@@ -35,3 +34,7 @@ services:
       - postgres
     networks:
       - blog-network
+
+volumes:
+  postgres_data:
+
