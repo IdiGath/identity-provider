@@ -15,7 +15,7 @@ import org.springframework.test.context.ActiveProfiles;
 class ProviderPasswordEncoderTest {
 
   @Test
-  void testEncode_samePasswords_differentHashes() {
+  void encode_samePassword_returnsDifferentHashes() {
     // given
     var classUnderTest = new ProviderPasswordEncoder();
     var testString = "secret";

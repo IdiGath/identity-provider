@@ -30,7 +30,7 @@ class OAuth2AuthenticationTest {
   @Autowired MockMvc mvc;
 
   @Test
-  void testOAuth2Token_whenClientRequestsTokenWithCredentials_thenOk() throws Exception {
+  void token_clientRequestsWithCredentials_returnsBearerToken() throws Exception {
     mvc.perform(
             post(PermittedEndpoint.TOKEN.toString())
                 .param("grant_type", "client_credentials")
@@ -56,7 +56,7 @@ class OAuth2AuthenticationTest {
         "LOGOUT",
         "REGISTER"
       })
-  void testOAuth2Endpoint_whenCallDeniedEndpoint_then4xxClientError(DeniedEndpoint endpoint)
+  void deniedEndpoint_calledWithClientCredentials_returns4xxClientError(DeniedEndpoint endpoint)
       throws Exception {
     mvc.perform(post(endpoint.toString()).with(httpBasic("gateway-client", "secret")))
         .andExpect(status().is4xxClientError());
@@ -69,7 +69,7 @@ class OAuth2AuthenticationTest {
         "WELL_KNOWN",
         "JWKS",
       })
-  void testOAuth2Endpoint_whenCallpermitEndpoint_thenOk(PermittedEndpoint endpoint)
+  void permittedEndpoint_called_returns2xxOk(PermittedEndpoint endpoint)
       throws Exception {
     mvc.perform(get(endpoint.toString(), "")).andExpect(status().isOk());
   }
